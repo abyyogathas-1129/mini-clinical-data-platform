@@ -77,6 +77,6 @@ No code is needed. `start` is the event that starts the clock. Everything else i
 | `badinputs.py` | The bad input tests |
 | `pipeline.py`, `__main__.py` | Run the steps in order; the command line |
 
-The design, its limits and the AI log are in [DESIGN.md](DESIGN.md).
+The design, its limits and the AI log are in [DESIGN.md](DESIGN.md), also as a [one-page PDF](DESIGN.pdf).
 
 Data: Coherent Data Set, MITRE, CC BY 4.0. All patients are synthetic. No data is included in this repository.
