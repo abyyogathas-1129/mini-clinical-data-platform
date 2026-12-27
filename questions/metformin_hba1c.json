@@ -1,0 +1,8 @@
+{
+  "start": { "drug": "metformin" },
+  "age_at_start": { "min": 18 },
+  "all_of": [
+    { "diagnosis": "44054006" },
+    { "lab": "4548-4", "op": ">", "value": 5.7, "when": "after" }
+  ]
+}

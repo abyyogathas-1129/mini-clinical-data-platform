@@ -1,0 +1,118 @@
+code,test,unit,low,high
+1742-6,Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma,U/L,0,
+1751-7,Albumin [Mass/volume] in Serum or Plasma,g/dL,0.5,10
+6768-6,Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma,U/L,0,
+6095-4,American house dust mite IgE Ab in Serum,kU/L,0,
+33037-3,Anion Gap,mmol/L,0,
+1920-8,Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma,U/L,0,
+1975-2,Bilirubin.total [Mass/volume] in Serum or Plasma,mg/dL,0,
+20505-4,Bilirubin.total [Mass/volume] in Urine by Test strip,mg/dL,0,
+8302-2,Body Height,cm,20,260
+39156-5,Body Mass Index,kg/m2,5,120
+29463-7,Body Weight,kg,0.3,500
+59576-9,Body mass index (BMI) [Percentile] Per age and gender,%,0,100
+8310-5,Body temperature,Cel,25,45
+49765-1,Calcium,mg/dL,0,
+17861-6,Calcium [Mass/volume] in Serum or Plasma,mg/dL,0,
+20565-8,Carbon Dioxide,mmol/L,0,
+2028-9,Carbon dioxide total [Moles/volume] in Serum or Plasma,mmol/L,0,
+6833-8,Cat dander IgE Ab in Serum,kU/L,0,
+2069-3,Chloride,mmol/L,0,
+2075-0,Chloride [Moles/volume] in Serum or Plasma,mmol/L,0,
+6075-6,Cladosporium herbarum IgE Ab in Serum,kU/L,0,
+6082-2,Codfish IgE Ab in Serum,kU/L,0,
+6085-5,Common Ragweed IgE Ab in Serum,kU/L,0,
+7258-7,Cow milk IgE Ab in Serum,kU/L,0,
+38483-4,Creatinine,mg/dL,0,
+2160-0,Creatinine [Mass/volume] in Serum or Plasma,mg/dL,0,
+DALY,DALY,a,0,
+38265-5,DXA [T-score] Bone density,{T-score},-10,10
+8462-4,Diastolic Blood Pressure,mm[Hg],10,250
+6106-9,Egg white IgE Ab in Serum,kU/L,0,
+21000-5,Erythrocyte distribution width [Entitic volume] by Automated count,fL,0,
+788-0,Erythrocyte distribution width [Ratio] by Automated count,%,0,100
+789-8,Erythrocytes [#/volume] in Blood by Automated count,10*6/uL,0,
+19926-5,FEV1/FVC,%,0,100
+2276-4,Ferritin [Mass/volume] in Serum or Plasma,ug/L,0,
+10834-0,Globulin [Mass/volume] in Serum by calculation,g/dL,0.5,10
+33914-3,Glomerular filtration rate/1.73 sq M.predicted,mL/min/{1.73_m2},0,300
+2339-0,Glucose,mg/dL,10,2000
+2345-7,Glucose [Mass/volume] in Serum or Plasma,mg/dL,10,2000
+5792-7,Glucose [Mass/volume] in Urine by Test strip,mg/dL,0,
+9843-4,Head Occipital-frontal circumference,cm,0,
+8867-4,Heart rate,/min,10,300
+20570-8,Hematocrit [Volume Fraction] of Blood,%,0,100
+4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,%,0,100
+4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,2,20
+718-7,Hemoglobin [Mass/volume] in Blood,g/dL,1,30
+57905-2,Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method,ng/mL,0,
+2085-9,High Density Lipoprotein Cholesterol,mg/dL,0,
+46240-8,History of Hospitalizations+Outpatient visits,{count},0,
+6844-5,Honey bee IgE Ab in Serum,kU/L,0,
+2498-4,Iron [Mass/volume] in Serum or Plasma,ug/dL,0,
+2500-7,Iron binding capacity [Mass/volume] in Serum or Plasma,ug/dL,0,
+2502-3,Iron saturation [Mass Fraction] in Serum or Plasma,%,0,100
+5797-6,Ketones [Mass/volume] in Urine by Test strip,mg/dL,0,
+6158-0,Latex IgE Ab in Serum,kU/L,0,
+10230-1,Left ventricular Ejection fraction,%,0,100
+6690-2,Leukocytes [#/volume] in Blood by Automated count,10*3/uL,0,
+18262-6,Low Density Lipoprotein Cholesterol,mg/dL,0,
+85352-3,Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy,{#},0,
+85343-2,Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy,{#},0,
+85344-0,Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy,{#},0,
+785-6,MCH [Entitic mass] by Automated count,pg,0,
+786-4,MCHC [Mass/volume] by Automated count,g/dL,0,
+30428-7,MCV,fL,0,
+787-2,MCV [Entitic volume] by Automated count,fL,0,
+19123-9,Magnesium [Mass/volume] in Serum or Plasma,mg/dL,0,
+75443-2,Mental health Outpatient Note,{nominal},0,
+84215-3,Mental health Telehealth Note,{nominal},0,
+14959-1,Microalbumin Creatinine Ratio,mg/g,0,
+33762-6,NT-proBNP,pg/mL,0,
+2708-6,Oxygen saturation in Arterial blood,%,20,100
+71970-8,PROMIS-10 Global Mental Health (GMH) score,units,0,
+71972-4,PROMIS-10 Global Physical Health (GPH) score,units,0,
+72514-3,Pain severity - 0-10 verbal numeric rating [Score] - Reported,{score},0,
+6206-7,Peanut IgE Ab in Serum,kU/L,0,
+66519-0,Percentage area affected by eczema Head and Neck,%,0,100
+66534-9,Percentage area affected by eczema Lower extremitiy - bilateral,%,0,100
+66529-9,Percentage area affected by eczema Trunk,%,0,100
+66524-0,Percentage area affected by eczema Upper extremitiy - bilateral,%,0,100
+26515-7,Platelet Count,10*3/uL,0,
+32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,fL,0,
+32623-1,Platelet mean volume [Entitic volume] in Blood by Automated count,fL,0,
+777-3,Platelets [#/volume] in Blood by Automated count,10*3/uL,0,
+33756-8,Polyp size greatest dimension by CAP cancer protocols,mm,0,
+6298-4,Potassium,mmol/L,1,12
+2823-3,Potassium [Moles/volume] in Serum or Plasma,mmol/L,1,12
+2857-1,Prostate specific Ag [Mass/volume] in Serum or Plasma,ng/mL,0,
+2885-2,Protein [Mass/volume] in Serum or Plasma,g/dL,2,15
+5804-0,Protein [Mass/volume] in Urine by Test strip,mg/dL,0,
+QALY,QALY,a,0,
+QOLS,QOLS,{score},0,
+30385-9,RBC Distribution Width,%,0,100
+26453-1,Red Blood Cell,10*6/uL,0,
+9279-1,Respiratory rate,/min,2,100
+6246-3,Shrimp IgE Ab in Serum,kU/L,0,
+33728-7,Size.maximum dimension in Tumor,cm,0,
+2947-0,Sodium,mmol/L,90,200
+2951-2,Sodium [Moles/volume] in Serum or Plasma,mmol/L,90,200
+6248-9,Soybean IgE Ab in Serum,kU/L,0,
+5811-5,Specific gravity of Urine by Test strip,{nominal},0,
+8480-6,Systolic Blood Pressure,mm[Hg],30,350
+3016-3,Thyrotropin [Units/volume] in Serum or Plasma,m[IU]/L,0,
+3024-7,Thyroxine (T4) free [Mass/volume] in Serum or Plasma,ng/dL,0,
+42719-5,Total Bilirubin (Elevated),mg/dL,0,
+2093-3,Total Cholesterol,mg/dL,0,
+72106-8,Total score [MMSE],{score},0,
+2571-8,Triglycerides,mg/dL,0,
+89579-7,Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method,pg/mL,0,
+6299-2,Urea Nitrogen,mg/dL,0,
+3094-0,Urea nitrogen [Mass/volume] in Serum or Plasma,mg/dL,0,
+6273-7,Walnut IgE Ab in Serum,kU/L,0,
+74006-8,Weight difference [Mass difference] --pre dialysis - post dialysis,kg,0,
+77606-2,Weight-for-length Per age and sex,%,0,100
+6276-0,Wheat IgE Ab in Serum,kU/L,0,
+26464-8,White Blood Cell (Elevated),10*3/uL,0,
+6189-5,White oak IgE Ab in Serum,kU/L,0,
+5803-2,pH of Urine by Test strip,pH,3,10

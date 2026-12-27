@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+# Never commit data, outputs or the secret key
+output/
+data/
+*coherent-clinical-data*/
+*.zip
+*.duckdb
+.clinical-key
+
+# Private notes
+NOTES-private.md
