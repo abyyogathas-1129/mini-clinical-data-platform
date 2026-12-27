@@ -75,7 +75,7 @@ def _run(args) -> int:
     check = result.leak_report
     print(f"\nLeak check: searched {check.searched_in:,} pieces of output for {check.searched_for:,} original values. None found.")
     for warning in check.warnings:
-        print(f"  Look at this: {warning}. It may just be an ordinary word.")
+        print(f"  Look at this: {warning}. It is probably an ordinary word or number.")
 
     answer = Store(result.store).ask(_read_question(RESEARCH_QUESTION))
     agrees = expected == answer.patients if answer.answered else expected < MIN_PATIENTS

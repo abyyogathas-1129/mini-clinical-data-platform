@@ -1,56 +1,40 @@
 # Design
 
-**Answer: 66 patients.** Raw files are loaded as text into memory, cleaned, made private, searched for leaks, and only
-then saved. Raw data is never written to the output. Every row is accounted for: read = kept + rejected + removed.
+**Final answer: 66 patients.** The pipeline processes the raw data in memory: it loads the files as text, cleans and de-identifies them, checks for privacy leaks, and saves only after every check has passed. Every row is accounted for: read = kept + rejected + removed.
 
-## What I found in the data, and what I decided
+## What I found in the data and how I handled it
 
-- **Two labs have wrong units.** 12,773 globulin results say g/L, but values like 2.7 only make sense in g/dL. Trusting the
-  label would make them ten times too small. Total protein has the opposite problem. I fix only batches listed in
-  `unit_conversions.csv`. Any other impossible value is rejected, not guessed.
-- **The clock time identifies people.** 1,522 patients have a usual time of day that no other patient shares. It would
-  survive date shifting, so I keep dates only.
-- **Date shifting can change ages.** Moving dates can push a birthday past a leap day. It would have changed 341
-  prescription ages, so I work out ages before shifting.
-- **ECG traces are like fingerprints.** All 2,144 are unique. Text shared by fewer than 10 patients is withheld.
-- **Repeats:** 1,249 observation rows are exact copies and are removed. Rows that differ in any column are kept.
-- **Blanks** stay blank. A row is rejected only if its patient, date, code or result is missing.
+- **Incorrect laboratory units:** 12,773 globulin results were labelled g/L, but values such as 2.7 only make sense in g/dL. Total protein had the opposite issue. I corrected only the batches listed in `unit_conversions.csv`. Other impossible values are rejected rather than guessed.
+- **Time information could identify patients:** More than 1,500 patients had a usual time of day that was unique to them. Shifting dates would not hide that, so I kept only the dates.
+- **Age calculations and date shifting:** 341 prescription ages would change if ages were calculated after shifting, because of leap years. I calculated the ages first.
+- **ECG traces:** All 2,144 were unique, so text shared by fewer than 10 patients is not released.
+- **Duplicates and missing values:** I removed 1,249 exact duplicates and kept rows that differ in any column. Blanks stay blank, but a row with no patient, date, code or result is rejected.
 
-## Privacy
+## Privacy and data protection
 
-IDs become HMAC codes made with a secret key, so nobody can test a guess without it. Each patient's dates move by the same
-1 to 365 days. Costs, birthplace and map location are left out. The reject log shows a bad value's shape
-(`9999-99-99`), never the value. Questions can only be built from diagnoses, drugs, labs, sex and age. Zero gets the same
-refusal as nine.
+IDs are replaced with HMAC codes made with a secret key, so nobody can recreate them without it. All of a patient's dates move by the same 1 to 365 days, so the gaps between records stay the same. The rejection log shows only the format of a bad value, such as `9999-99-99`. Zero gets the same refusal as nine.
 
-**Several questions can still reveal a few people.** Asking for tests "after" metformin gives 66, and "on or after" gives
-70. Both are allowed, but subtracting them describes 4 people. To stop this I would log each researcher's
-questions, compare every new group with groups already answered, and refuse if one sits inside the other with fewer than 10
-people between them. Researchers can work together, so I would share that log across a project, round
-counts to the nearest 5, and limit how many questions each project can ask.
+**Several queries together:** Asking for tests "after" starting metformin returns 66 patients, and "on or after" returns 70. Both are allowed, but subtracting them reveals information about just four patients. I would keep a query history for the whole project, because researchers may collaborate, and reject a query if its group differs from an earlier one by fewer than 10 patients. I would also round counts to the nearest five and limit queries.
 
-## My own feature: the pipeline attacks and checks itself
+## My additional feature: making the pipeline test itself
 
-Before saving, it searches its output for 31,415 original values and refuses to publish if it finds an ID, address or full
-name. It also works out the answer again with separate code that shares nothing with the pipeline. The idea came from
-asking "how would I know if I was wrong?" A privacy bug or a wrong count gives no error message.
+I wanted to answer one question: **how can I be confident that my own implementation is correct?** Before saving, the pipeline searches its output for 34,947 original values and blocks publishing if it finds an ID, address or full name. Separate code also calculates the answer independently, to catch a wrong result that raises no error.
 
-## Limits and what I left out
+## Limitations and what I left out
 
-- The dataset has no direct identifiers, but it is not anonymous. A rare history could still be recognised, so
-  researchers should use the API, not the file. Most records end in 2021, which also hints at how far dates moved.
-- The API has no login, and does not yet block the subtraction trick above.
-- Brand names and lab limits come from short lists. A new brand keeps its brand name until it is added.
-- 172 cases of two different creatinine results at the same moment are kept, because I cannot tell which is right.
-- I left out a dashboard to spend the time on correctness and privacy.
+- The file is not fully anonymous: rare histories and ages over 89 remain. Researchers should use the API.
+- The API has no user login and does not yet block the subtraction problem.
+- Brand names and lab limits come from predefined lists, so a new brand keeps its name until it is added.
+- I kept 172 cases of two different creatinine results at the same time. Nothing shows which is correct.
+- I left out a dashboard to focus on data processing, validation and privacy checks.
 
 ## AI log
 
-**Used for:** I used Claude Code to explore the data, write the code and tests, and draft this page.
+I used Claude Code to explore the dataset, write the pipeline and tests, and prepare this documentation.
 
-| What it got wrong, or suggested | What changed |
+| What the AI suggested or got wrong | What changed |
 |---|---|
-| The first leak check compared every original value with every output line and did not finish in two minutes. | It now looks up matching words first. The whole run takes about 40 seconds. |
-| It planned to treat any patient name found in the output as a leak. | "Brown" is also a urine colour. A single name is now a warning; a full name, ID or address blocks publishing. |
-| It considered coding a block for the subtraction trick. | Rejected. The brief asks for an explanation, and a half-tested block could refuse fair questions. |
-| All tests passed first time, which proved little. | Six bugs were planted on purpose. The tests caught all six. |
+| Its first leak check could not finish within two minutes. | It now searches for matching words first. A full run takes about 40 seconds. |
+| It planned to treat every patient name in the output as a leak. | Brown can also describe urine colour, so a single name is only a warning. |
+| Its checks raised false alarms on other folders, such as patient ID 1042 matching row 1042. | Running three different test folders exposed this. Fixed, with new tests. |
+| It considered coding a block for the subtraction problem. | Rejected. The brief asks for an explanation, and a partly tested block could refuse fair questions. |

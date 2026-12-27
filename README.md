@@ -42,7 +42,7 @@ python -m clinical_platform break --data path/to/folder            attack it wit
 python -m clinical_platform ask questions/metformin_hba1c.json     answer any question written as JSON
 python -m clinical_platform counts diagnosis                       patients per diagnosis (or drug, or lab)
 python -m clinical_platform serve                                  web API, with a try-it page at /docs
-python -m pytest                                                   59 tests, on invented patients
+python -m pytest                                                   62 tests, on invented patients
 ```
 
 ## Asking a new question

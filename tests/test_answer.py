@@ -51,3 +51,20 @@ def test_age_survives_date_shifting_for_every_key(hospital):
     for number in range(6):
         key = hospital.folder / f"key{number}"
         assert ask(hospital.run(key)).patients == 13
+
+
+def test_both_ways_agree_on_messy_data(hospital):
+    """The second way must not raise a false alarm when a folder has bad rows in it."""
+    for name in ("messy-mmol", "messy-ghost-diagnosis", "messy-too-early", "messy-no-code", "messy-brand", "messy-text"):
+        hospital.patient(name)
+    hospital.condition("messy-mmol"), hospital.drug("messy-mmol"), hospital.lab("messy-mmol", "48", units="mmol/mol")    # 6.5%: counts
+    hospital.condition("messy-brand"), hospital.lab("messy-brand")
+    hospital.drug("messy-brand", description="Glucophage 500 MG Oral Tablet", code="861008")                 # counts
+    hospital.condition("messy-ghost-diagnosis", start="2015-13-45"), hospital.drug("messy-ghost-diagnosis"), hospital.lab("messy-ghost-diagnosis")
+    hospital.condition("messy-too-early"), hospital.drug("messy-too-early", start="1801-01-01T00:00:00Z"), hospital.lab("messy-too-early")
+    hospital.condition("messy-no-code"), hospital.drug("messy-no-code", code=""), hospital.lab("messy-no-code")
+    hospital.condition("messy-text"), hospital.drug("messy-text"), hospital.lab("messy-text", "9", kind="text")
+    hospital.counted("messy-twice")
+    hospital.patient("messy-twice", born="1990-01-01")
+    assert ask(hospital.run()).patients == 14
+    assert answer_from_raw_files(hospital.data) == 14

@@ -99,3 +99,18 @@ def test_other_questions(hospital):
     assert count(start={"drug": "metformin"}, all_of=[{"lab": "4548-4", "when": "after", "within_days": 205}]) == 12
     assert count(start={"drug": "metformin"}, all_of=[{"lab": "4548-4", "when": "after", "within_days": 204}]) is None
     assert count(start={"diagnosis": "44054006"}, age_at_start={"min": 49, "max": 49}) == 12
+
+
+def test_a_patient_id_that_looks_like_a_row_number_does_not_stop_publishing(hospital):
+    for row_number in range(1000, 1040):
+        hospital.patient(str(row_number))
+    for _ in range(1100):
+        hospital.lab("1000")                                            # repeats, so rejects.csv lists rows 1000 to 1039
+    result = hospital.run()
+    assert result.leak_report.warnings and not result.leak_report.leaks
+
+
+def test_an_ssn_without_dashes_used_as_a_code_is_a_leak(hospital):
+    hospital.condition("base-0", code="999550000")
+    with pytest.raises(pipeline.LeakFound, match="SSN"):
+        hospital.run()
